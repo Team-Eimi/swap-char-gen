@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="generator.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Character Generator</h1>
+      <div class="controls">
+        <label for="generator">Generator</label>
+        <select id="generator">
+          <option value="arina">Arina Generator</option>
+          <option value="sam">Sam Generator</option>
+          <option value="gabriela">Gabriela Generator</option>
+        </select>
+        <button id="generate" type="button">Generate</button>
+      </div>
+    </header>
+    <dl id="results" aria-live="polite"></dl>
+  </main>
+</body>
+</html>

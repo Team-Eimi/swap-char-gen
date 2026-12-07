@@ -1,0 +1,12 @@
+{
+  "name": "swap-char-gen",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

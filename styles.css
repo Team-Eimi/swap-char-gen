@@ -1,0 +1,81 @@
+:root {
+  color-scheme: dark;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #17141c;
+  color: #f3eaf0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #30222f, #17141c 65%);
+}
+
+main {
+  width: min(100% - 2rem, 960px);
+  margin: 0 auto;
+  padding: 3.5rem 0;
+}
+
+header {
+  border-bottom: 1px solid #55404f;
+  padding-bottom: 1.75rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: normal;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-family: system-ui, sans-serif;
+}
+
+label, dt {
+  color: #cfb4c3;
+  font-size: 0.75rem;
+  font-family: system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+select, button {
+  min-height: 2.75rem;
+  border: 1px solid #77576a;
+  border-radius: 0.35rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+}
+
+select { background: #29202b; color: #f3eaf0; }
+button { background: #d7aebf; color: #211720; font-weight: 700; cursor: pointer; }
+button:hover { background: #e8c7d4; }
+select:focus-visible, button:focus-visible { outline: 2px solid #f6dae6; outline-offset: 3px; }
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 0;
+  margin: 1rem 0 0;
+}
+
+dl > div {
+  min-width: 0;
+  padding: 1.25rem 1rem 1.25rem 0;
+  border-bottom: 1px solid #493541;
+}
+
+dd {
+  margin: 0.55rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
