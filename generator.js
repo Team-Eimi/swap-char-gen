@@ -64,6 +64,20 @@ function pickTwo(options) {
   return [options[firstIndex], options[secondIndex >= firstIndex ? secondIndex + 1 : secondIndex]];
 }
 
+function pickFive(options) {
+  if (new Set(options).size < 5) {
+    throw new Error("At least five distinct special abilities are required.");
+  }
+  let remaining = [...options];
+  const selected = [];
+  while (selected.length < 5) {
+    const ability = pick(remaining);
+    selected.push(ability);
+    remaining = remaining.filter(option => option !== ability);
+  }
+  return selected;
+}
+
 function generateCharacter(id) {
   const generator = generators[id];
   const gender = id === "sam" ? (Math.random() < 0.1 ? "female" : "male") : pick(["male", "female"]);
@@ -79,7 +93,7 @@ function generateCharacter(id) {
     ["Circumstance", pick(generator.circumstance)],
     ["What they want", pick(generator.want)],
     ["Profession", pick(generator.profession)],
-    ["Special ability", pick(generator.ability)],
+    ["Special abilities (pick 2 of the 5)", pickFive(generator.ability)],
     ["Something bad", pick(generator.bad)],
     ["Songs", pick(generator.songs)],
     ["Stats", pick(generator.stats)],
@@ -91,12 +105,23 @@ const selector = document.querySelector("#generator");
 const results = document.querySelector("#results");
 
 function render() {
+  document.body.dataset.theme = selector.value;
   const rows = generateCharacter(selector.value).map(([label, value]) => {
     const row = document.createElement("div");
     const term = document.createElement("dt");
     const description = document.createElement("dd");
     term.textContent = label;
-    description.textContent = value;
+    if (Array.isArray(value)) {
+      const list = document.createElement("ul");
+      for (const ability of value) {
+        const item = document.createElement("li");
+        item.textContent = ability;
+        list.append(item);
+      }
+      description.append(list);
+    } else {
+      description.textContent = value;
+    }
     row.append(term, description);
     return row;
   });
