@@ -27,17 +27,40 @@ body[data-theme="sam"] {
 }
 
 body[data-theme="gabriela"] {
-  --accent: #ff9299;
-  --accent-text: #ff9299;
+  --accent: #9E1B03;
+  --accent-text: #9E1B03;
   --accent-soft: #3a2024;
   --accent-hover: #522b31;
-  --accent-border: #984d55;
+  --accent-border: #9E1B03;
   color-scheme: dark;
   background: #1C1A1A;
-  color: #ff9299;
+  color: var(--accent-text);
+}
+
+body[data-theme="gabriela"]::before,
+body[data-theme="gabriela"]::after {
+  content: "";
+  position: fixed;
+  width: min(45vw, 320px);
+  aspect-ratio: 1;
+  background: url("blood-spatter.svg") right center / contain no-repeat;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+body[data-theme="gabriela"]::before {
+  top: 0;
+  right: 0;
+}
+
+body[data-theme="gabriela"]::after {
+  bottom: 0;
+  left: 0;
+  transform: rotate(180deg);
 }
 
 main {
+  position: relative;
   width: min(100% - 2rem, 960px);
   margin: 0 auto;
   padding: 3.5rem 0;
@@ -84,7 +107,7 @@ select, button {
 }
 
 select { background: #fff; color: #292a29; }
-body[data-theme="gabriela"] select { background: #241a1d; color: #ff9299; }
+body[data-theme="gabriela"] select { background: #241a1d; color: var(--accent-text); }
 button { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; cursor: pointer; }
 body[data-theme="arina"] button { border-color: #ddafda; }
 body[data-theme="sam"] button { border-color: #b0bced; }
