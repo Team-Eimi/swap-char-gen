@@ -130,4 +130,3 @@ function render() {
 
 document.querySelector("#generate").addEventListener("click", render);
 selector.addEventListener("change", render);
-render();

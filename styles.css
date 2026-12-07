@@ -8,27 +8,33 @@
 * { box-sizing: border-box; }
 
 body {
-  --accent: #913e62;
-  --accent-soft: #f8e6ed;
-  --accent-hover: #f0d2df;
-  --accent-border: #d7aebf;
+  --accent: #c46cbe;
+  --accent-text: #823b7d;
+  --accent-soft: #f8e7f6;
+  --accent-hover: #f0d5ed;
+  --accent-border: #823b7d;
   margin: 0;
   min-height: 100vh;
   background: #fff;
 }
 
 body[data-theme="sam"] {
-  --accent: #315d82;
-  --accent-soft: #e4eff8;
-  --accent-hover: #cddfee;
-  --accent-border: #a7c3d9;
+  --accent: #637ee0;
+  --accent-text: #344eae;
+  --accent-soft: #e9edfc;
+  --accent-hover: #d6def8;
+  --accent-border: #344eae;
 }
 
 body[data-theme="gabriela"] {
-  --accent: #4a694e;
-  --accent-soft: #e8f0e5;
-  --accent-hover: #d5e4d1;
-  --accent-border: #aec4a9;
+  --accent: #ff9299;
+  --accent-text: #ff9299;
+  --accent-soft: #3a2024;
+  --accent-hover: #522b31;
+  --accent-border: #984d55;
+  color-scheme: dark;
+  background: #1C1A1A;
+  color: #ff9299;
 }
 
 main {
@@ -58,13 +64,16 @@ h1 {
 }
 
 label, dt {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.75rem;
   font-family: system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
+
+body[data-theme="arina"] label, body[data-theme="arina"] dt,
+body[data-theme="sam"] label, body[data-theme="sam"] dt { color: var(--accent); }
 
 select, button {
   min-height: 2.75rem;
@@ -75,9 +84,12 @@ select, button {
 }
 
 select { background: #fff; color: #292a29; }
-button { background: var(--accent-soft); color: var(--accent); font-weight: 700; cursor: pointer; }
+body[data-theme="gabriela"] select { background: #241a1d; color: #ff9299; }
+button { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; cursor: pointer; }
+body[data-theme="arina"] button { border-color: #ddafda; }
+body[data-theme="sam"] button { border-color: #b0bced; }
 button:hover { background: var(--accent-hover); }
-select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+select:focus-visible, button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 
 dl {
   display: grid;
