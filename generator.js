@@ -25,6 +25,10 @@ const generators = {
       "loving",
     ],
     appearance: ["beautiful", "gorgeous", "cute", "ethereal"],
+    bodyTypes: {
+      female: ["thin with no curves", "sex doll"],
+      male: ["sleek sexy male", "twink", "dorito stronk"],
+    },
     traits: [
       "small nose",
       "flat nose",
@@ -145,6 +149,9 @@ const generators = {
       "curious",
     ],
     appearance: ["monstrous", "handsome and sleek", "huge and chisled"],
+    bodyTypes: {
+      all: ["very muscular", "muscular but sleek", "thin"],
+    },
     traits: [
       "long face",
       "sharp eyes",
@@ -261,6 +268,10 @@ const generators = {
       "obsessive",
     ],
     appearance: ["good-looking", "absolute unit"],
+    bodyTypes: {
+      female: ["very very curvy w thick thighs"],
+      male: ["fuckin huge", "thin twink"],
+    },
     traits: [
       "crimson hair",
       "curly short hair",
@@ -318,9 +329,9 @@ const generators = {
     ],
     songs: [
       "Dayseeker",
-      "Tchaikovsky",
+      "Rachmaninov",
       "Gang of Youths",
-      "daughtry",
+      "Daughtry",
       "MISSIO",
       "Paris Paloma",
       "Maneskin",
@@ -384,6 +395,10 @@ function generateCharacter(id) {
     ["Name", pick(generator.name)],
     ["Personality", pickTwo(generator.personality).join(", ")],
     ["Appearance", pick(generator.appearance)],
+    [
+      "Body type",
+      pick(generator.bodyTypes.all ?? generator.bodyTypes[gender]),
+    ],
     ["Specific traits", pick(generator.traits)],
     ["Species", pick(generator.species)],
     ["Gender", gender],
