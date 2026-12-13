@@ -18,13 +18,15 @@ test("gender preserves source and weighting across the combined list", () => {
     "female", "male", "male", "male",
     "male", "male", "male", "male",
     "female", "female", "male", "male",
-    "male", "male", "agender", "male", "female", "male", "male", "male", "female",
+    "male", "male", "agender", "male", "female", "male", "male", "male", "female", "male",
+    "male", "male", "female",
   ];
   const expectedSources = [
     "gabriela", "gabriela", "gabriela", "gabriela",
     "arina", "arina", "arina", "arina",
     "sam", "sam", "sam", "sam",
-    "almos", "daemeon", "amara", "astra", "aibing", "khufu", "jay", "aires", "ami",
+    "almos", "daemeon", "amara", "astra", "aibing", "khufu", "jay", "aires", "ami", "ish",
+    "aoxin", "lanfei", "zora",
   ];
   for (const [index, gender] of expected.entries()) {
     for (const fraction of [0.001, 0.999]) {
@@ -64,9 +66,9 @@ test("body and height pools match gender", () => {
 });
 
 test("Amara's agender roll uses female pools without changing displayed gender or source", () => {
-  const femaleSources = ["gabriela", "arina", "sam", "amara", "aibing", "ami"];
+  const femaleSources = ["gabriela", "arina", "sam", "amara", "aibing", "ami", "zora"];
   for (const [index, source] of femaleSources.entries()) {
-    const rows = new Map(roll(14.5 / 21, (index + 0.5) / femaleSources.length));
+    const rows = new Map(roll(14.5 / 25, (index + 0.5) / femaleSources.length));
     assert.deepEqual(rows.get("Gender"), [{ text: "agender", source: "amara" }]);
     for (const [label, field] of [["Body type", "bodyTypes"], ["Height", "heights"]]) {
       const [value] = rows.get(label);
@@ -82,11 +84,15 @@ test("named characters only contribute their specified gender's body and height"
     daemeon: ["male", "dorito", "6'0"],
     amara: ["female", "toned and noncurvy", "5'6"],
     astra: ["male", "itty bitty waist", "6'1"],
-    aibing: ["female", "no curves, underdeveloped", "4'11"],
+    aibing: ["female", ["no curves", "underdeveloped"], "4'11"],
     khufu: ["male", "greek god", "6'5"],
     jay: ["male", "monstrous", "5'11"],
     aires: ["male", "super built", "5'11"],
     ami: ["female", "thick thighs", "5'1"],
+    ish: ["male", "toned and slim", "5'5"],
+    aoxin: ["male", "fucking ripped arms", "5'9"],
+    lanfei: ["male", "thin and toned", "5'10"],
+    zora: ["female", "thin and toned", "5'1"],
   };
   for (const genderRoll of [0, 0.5]) {
     const seen = new Set();
@@ -97,7 +103,8 @@ test("named characters only contribute their specified gender's body and height"
         const [{ source, text }] = rows.get(label);
         if (characters[source]) {
           assert.equal(gender, characters[source][0], `${label}: ${source}`);
-          assert.equal(text, characters[source][valueIndex], `${label}: ${source}`);
+          const expected = characters[source][valueIndex];
+          assert.ok((Array.isArray(expected) ? expected : [expected]).includes(text), `${label}: ${source}`);
           seen.add(source);
         }
       }
@@ -109,8 +116,8 @@ test("named characters only contribute their specified gender's body and height"
   }
 });
 
-test("Jay is skipped only for songs, preserving equal chances for other song sources", () => {
-  const sources = Object.keys(loveInterestSources).filter((source) => source !== "jay");
+test("Jay and Zora are skipped for songs, preserving equal chances for other song sources", () => {
+  const sources = Object.keys(loveInterestSources).filter((source) => !["jay", "zora"].includes(source));
   for (const [index, source] of sources.entries()) {
     const rows = new Map(roll(0.5, (index + 0.5) / sources.length));
     assert.equal(rows.get("Songs")[0].source, source);
@@ -150,7 +157,7 @@ test("partial character entries replace only fields they supply", () => {
     return 0.999;
   }, sources));
   assert.deepEqual(rows.get("Name"), [{ text: "extra name", source: "extra" }]);
-  assert.equal(rows.get("Height")[0].source, "aires");
+  assert.equal(rows.get("Height")[0].source, "lanfei");
 });
 
 test("incomplete pools fail explicitly instead of producing undefined results", () => {

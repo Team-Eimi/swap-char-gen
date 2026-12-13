@@ -14,7 +14,8 @@ GitHub Pages is deployed automatically when changes are pushed to `main`.
 Select **Love Interest** at the bottom of the dropdown, then click
 **Generate** to reroll. It mixes Gabriela (sage green), Arina/Kat (pink),
 Sam (blue), and named characters: Almos, Daemeon, Amara, Astra, Aibing,
-Khufu, Jay, Aires Wintermore, and Ami. Each character has their supplied color.
+Khufu, Jay, Aires Wintermore, Ami, Ish, Yi Aoxin, Lanfei, and Zora.
+Each character has their supplied color.
 Results use contributor colors without visible names beside each trait.
 The color key lists only contributors used in the current roll and updates
 on every generation. It sits beside the results on desktop and above them on
@@ -34,15 +35,16 @@ Fields omitted from a new character entry do not participate in that roll.
 Gender rolls from one combined list: Arina has four male entries; Sam has
 two female and two male; Gabriela has one female and three male. Each named
 character adds one entry for their specified gender. Repetitions preserve
-weighting: the current pool is 15 male, 5 female, and 1 agender
-(about 71% / 24% / 5%).
+weighting: the current pool is 18 male, 6 female, and 1 agender
+(72% / 24% / 4%).
 Edit each source's `genders` array to change this pool. Gender uses the color
 of the contributor whose entry was picked, and that contributor appears in
 the key even if they supplied no other trait. The old intersex/NB percentage
 no longer applies.
 Height and body type use only pools compatible with the
-rolled gender. Almos, Daemeon, Astra, Khufu, Jay, and Aires contribute body
-types and heights only for male results; Amara, Aibing, and Ami only for female
+rolled gender. Almos, Daemeon, Astra, Khufu, Jay, Aires, Ish, Yi Aoxin, and
+Lanfei contribute body types and heights only for male results;
+Amara, Aibing, Ami, and Zora only for female
 body/height pools. Agender results (Amara's gender entry) use those same
 female pools while keeping the displayed gender agender and its source color.
 Other traits still mix independently across all contributors.
@@ -51,7 +53,7 @@ Use `bodyTypes.female` / `bodyTypes.male` and `heights.female` / `heights.male`.
 their heights (otherwise 5'4 through 6'1 for contributors with `bodyTypes.all`).
 Keep those pools gender-compatible. Sam's repeated 5'4 is intentionally
 preserved as supplied. Gabriela's female "any" is a prompt, not a numeric height.
-Jay has no song pool, so the song roll chooses among the other contributors.
+Jay and Zora have no song pools, so the song roll chooses among the other contributors.
 
 This generator includes non-explicit character and romance traits only.
 
