@@ -18,7 +18,7 @@ test("gender preserves source and weighting across the combined list", () => {
     "female", "male", "male", "male",
     "male", "male", "male", "male",
     "female", "female", "male", "male",
-    "male", "male", "female", "male", "female", "male", "male", "male", "female",
+    "male", "male", "agender", "male", "female", "male", "male", "male", "female",
   ];
   const expectedSources = [
     "gabriela", "gabriela", "gabriela", "gabriela",
@@ -59,6 +59,19 @@ test("body and height pools match gender", () => {
         const data = loveInterestSources[source];
         assert.ok(data[field][gender].includes(text), `${label}: ${source} ${gender} ${text}`);
       }
+    }
+  }
+});
+
+test("Amara's agender roll uses female pools without changing displayed gender or source", () => {
+  const femaleSources = ["gabriela", "arina", "sam", "amara", "aibing", "ami"];
+  for (const [index, source] of femaleSources.entries()) {
+    const rows = new Map(roll(14.5 / 21, (index + 0.5) / femaleSources.length));
+    assert.deepEqual(rows.get("Gender"), [{ text: "agender", source: "amara" }]);
+    for (const [label, field] of [["Body type", "bodyTypes"], ["Height", "heights"]]) {
+      const [value] = rows.get(label);
+      assert.equal(value.source, source);
+      assert.ok(loveInterestSources[source][field].female.includes(value.text));
     }
   }
 });

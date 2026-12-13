@@ -34,7 +34,8 @@ Fields omitted from a new character entry do not participate in that roll.
 Gender rolls from one combined list: Arina has four male entries; Sam has
 two female and two male; Gabriela has one female and three male. Each named
 character adds one entry for their specified gender. Repetitions preserve
-weighting: the current pool is 15 male and 6 female (about 71% / 29%).
+weighting: the current pool is 15 male, 5 female, and 1 agender
+(about 71% / 24% / 5%).
 Edit each source's `genders` array to change this pool. Gender uses the color
 of the contributor whose entry was picked, and that contributor appears in
 the key even if they supplied no other trait. The old intersex/NB percentage
@@ -42,7 +43,9 @@ no longer applies.
 Height and body type use only pools compatible with the
 rolled gender. Almos, Daemeon, Astra, Khufu, Jay, and Aires contribute body
 types and heights only for male results; Amara, Aibing, and Ami only for female
-results. Other traits still mix independently across all contributors.
+body/height pools. Agender results (Amara's gender entry) use those same
+female pools while keeping the displayed gender agender and its source color.
+Other traits still mix independently across all contributors.
 Use `bodyTypes.female` / `bodyTypes.male` and `heights.female` / `heights.male`.
 `bodyTypes.all` supplies intersex/NB options; `heights.all` optionally supplies
 their heights (otherwise 5'4 through 6'1 for contributors with `bodyTypes.all`).

@@ -278,15 +278,16 @@ export function generateLoveInterest(random = Math.random, sources = loveInteres
   }
   const genderResult = pick(genders);
   const gender = genderResult.text;
+  const bodyGender = gender === "agender" ? "female" : gender;
   const rows = fields.map(([label, key, count = 1]) => {
     const pools = Object.entries(sources).map(([source, data]) => {
       let options;
       if (key === "bodyTypes") {
-        options = gender === "intersex/NB" ? data.bodyTypes?.all : data.bodyTypes?.[gender];
+        options = gender === "intersex/NB" ? data.bodyTypes?.all : data.bodyTypes?.[bodyGender];
       } else if (key === "heights") {
         options = gender === "intersex/NB"
           ? data.heights?.all ?? (data.bodyTypes?.all ? inclusiveHeights : undefined)
-          : data.heights?.[gender];
+          : data.heights?.[bodyGender];
       } else {
         options = data[key];
       }
