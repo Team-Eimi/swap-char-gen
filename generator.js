@@ -128,6 +128,11 @@ const generators = {
       "orphaned",
       "fleeting friend",
     ],
+    sexuality: [
+      { text: "asexual/aro", weight: 10},
+      { text: "gay", weight: 30},
+      { text: "haven't thought abt it", weight: 30}
+    ]
   },
   sam: {
     name: ["Short and masculine", "odd and meaningful", "latin"],
@@ -242,6 +247,11 @@ const generators = {
       "parents with upright legacy and dark secret",
       "no friends",
     ],
+    sexuality: [
+      { text: "whatever the sexuality the one they adore is", weight: 50 },
+      { text: "gay", weight: 30 },
+      { text: "pussy enjoyer", weight: 30}
+    ],
   },
   gabriela: {
     name: [
@@ -355,11 +365,37 @@ const generators = {
       "partner in crime",
       "unrequited childhood love",
     ],
+    sexuality: [
+      { text: "man lover", weight: 30 },
+      { text: "bisexual", weight: 20 },
+      { text: "desperate, will take anything", weight: 20 }
+    ]
   },
 };
 
 function pick(options) {
   return options[Math.floor(Math.random() * options.length)];
+}
+
+function pickWeighted(options) {
+  if (!options?.length) {
+    return "not specified";
+  }
+
+  const totalWeight = options.reduce((total, option) => total + option.weight, 0);
+  if (totalWeight <= 0) {
+    throw new Error("Weighted options must have a positive total weight.");
+  }
+
+  let roll = Math.random() * totalWeight;
+  for (const option of options) {
+    roll -= option.weight;
+    if (roll < 0) {
+      return option.text;
+    }
+  }
+
+  return options.at(-1).text;
 }
 
 function pickTwo(options) {
@@ -414,6 +450,7 @@ function generateCharacter(id) {
     ["Songs", pick(generator.songs)],
     ["Stats", pick(generator.stats)],
     ["Relationships", pick(generator.relationships)],
+    ["Sexuality", pickWeighted(generator.sexuality)],
   ];
 }
 
@@ -428,6 +465,7 @@ function render() {
   legend.hidden = !loveInterest;
   const generated = loveInterest ? generateLoveInterest() : generateCharacter(selector.value);
   const usedSources = new Set();
+  const usedSourceCounts = new Map();
   const rows = generated.map(([label, value]) => {
     const row = document.createElement("div");
     const term = document.createElement("dt");
@@ -446,6 +484,7 @@ function render() {
           text.style.color = source.color;
           text.setAttribute("aria-label", `${entry.text} (${source.label})`);
           usedSources.add(entry.source);
+          usedSourceCounts.set(entry.source, (usedSourceCounts.get(entry.source) ?? 0) + 1);
           item.append(text);
         }
         list.append(item);
@@ -469,6 +508,8 @@ function render() {
       return item;
     });
   legend.replaceChildren(...key);
+  document.body.dataset.danteOverlay =
+    loveInterest && (usedSourceCounts.get("dante") ?? 0) >= 5 ? "true" : "false";
 }
 
 document.querySelector("#generate").addEventListener("click", () => render());

@@ -59,6 +59,29 @@ body[data-theme="gabriela"]::after {
   transform: rotate(180deg);
 }
 
+body[data-dante-overlay="true"]::before,
+body[data-dante-overlay="true"]::after {
+  content: "";
+  position: fixed;
+  width: min(45vw, 320px);
+  aspect-ratio: 1;
+  background: url("blood-spatter.svg") right center / contain no-repeat;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body[data-dante-overlay="true"]::before {
+  top: 0;
+  right: 0;
+}
+
+body[data-dante-overlay="true"]::after {
+  bottom: 0;
+  left: 0;
+  transform: rotate(180deg);
+}
+
 main {
   position: relative;
   width: min(100% - 2rem, 960px);

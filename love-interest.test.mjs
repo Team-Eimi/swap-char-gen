@@ -20,13 +20,15 @@ test("gender preserves source and weighting across the combined list", () => {
     "female", "female", "male", "male",
     "male", "male", "agender", "male", "female", "male", "male", "male", "female", "male",
     "male", "male", "female",
+    "female", "male",
   ];
   const expectedSources = [
     "gabriela", "gabriela", "gabriela", "gabriela",
     "arina", "arina", "arina", "arina",
     "sam", "sam", "sam", "sam",
     "almos", "daemeon", "amara", "astra", "aibing", "khufu", "jay", "aires", "ami", "ish",
-    "aoxin", "lanfei", "zora",
+    "aoxin", "lanfei", "zora", "nefertari",
+    "dante",
   ];
   for (const [index, gender] of expected.entries()) {
     for (const fraction of [0.001, 0.999]) {
@@ -66,9 +68,9 @@ test("body and height pools match gender", () => {
 });
 
 test("Amara's agender roll uses female pools without changing displayed gender or source", () => {
-  const femaleSources = ["gabriela", "arina", "sam", "amara", "aibing", "ami", "zora"];
+  const femaleSources = ["gabriela", "arina", "sam", "amara", "aibing", "ami", "zora", "nefertari"];
   for (const [index, source] of femaleSources.entries()) {
-    const rows = new Map(roll(14.5 / 25, (index + 0.5) / femaleSources.length));
+    const rows = new Map(roll(14.5 / 27, (index + 0.5) / femaleSources.length));
     assert.deepEqual(rows.get("Gender"), [{ text: "agender", source: "amara" }]);
     for (const [label, field] of [["Body type", "bodyTypes"], ["Height", "heights"]]) {
       const [value] = rows.get(label);
@@ -93,6 +95,7 @@ test("named characters only contribute their specified gender's body and height"
     aoxin: ["male", "fucking ripped arms", "5'9"],
     lanfei: ["male", "thin and toned", "5'10"],
     zora: ["female", "thin and toned", "5'1"],
+    dante: ["male", "muscular balanced", "5'10"],
   };
   for (const genderRoll of [0, 0.5]) {
     const seen = new Set();
@@ -157,7 +160,7 @@ test("partial character entries replace only fields they supply", () => {
     return 0.999;
   }, sources));
   assert.deepEqual(rows.get("Name"), [{ text: "extra name", source: "extra" }]);
-  assert.equal(rows.get("Height")[0].source, "lanfei");
+  assert.equal(rows.get("Height")[0].source, "dante");
 });
 
 test("incomplete pools fail explicitly instead of producing undefined results", () => {

@@ -19,6 +19,7 @@ export const loveInterestSources = {
     songs: ["The Marias", "Dayseeker", "Arctic Monkeys", "Classical", "Shawn James", "Fish in a Birdcage", "Dorothy"],
     stats: ["high STR CON low INT", "high INT low STR CON"],
     relationships: ["childhood friend", "important family"],
+    sexuality: ["pansexual", "gay", "hasn't thought about it"]
   },
   arina: {
     label: "Arina",
@@ -40,13 +41,14 @@ export const loveInterestSources = {
     songs: ["Sleep Token", "Dayseeker", "Bad Omens", "TALK", "Classical", "Motionless in White", "Billie Eilish", "VOILA"],
     stats: ["high INT and STR, low CHA", "well-rounded (high)", "high CHA and STR, low INT", "high CON fine else"],
     relationships: ["lover who sucks", "legacy family", "looking for a lover", "best friend"],
+    sexuality: ["shouldn't be into men but is", "straight but makes an exception", "pansexual"] 
   },
   sam: {
     label: "Sam",
     color: "#637ee0",
     genders: ["female", "female", "male", "male"],
     name: ["latin", "star themed", "something to do with a color"],
-    personality: ["pure good", "sweet", "cute", "mature", "elegant", "gentle", "yandere", "tsundere", "naive", "innocent", "commanding", "intelligent", "driven", "noble", "caring", "artistic", "lonely", "kind", "teasing"],
+    personality: ["pure good", "sweet", "cute", "mature", "elegant", "gentle", "yandere", "tsundere", "naive", "innocent", "commanding", "intelligent", "driven", "noble", "caring", "artistic", "lonely", "kind", "teasing", "hopeless romantic"],
     appearance: ["elegant", "cute", "beautiful", "light", "dark", "literally a monster"],
     traits: ["big eyes", "unique eye color", "really long or really short hair", "something unique on their body (horns, pointy ears, toofies, etc)", "contrast"],
     bodyTypes: { female: ["curvaceous"], male: ["thin and toned"], all: ["curvaceous", "thin and toned"] },
@@ -61,6 +63,7 @@ export const loveInterestSources = {
     songs: ["Dayseeker", "Sleep Token"],
     stats: ["INT"],
     relationships: ["abusive family", "cast out of organization"],
+    sexuality: ["gay", "hasn't had an awakening yet", "prefers women but willing to make an exception", "their gender means so little that they don't have a sexuality"]
   },
   almos: {
     label: "Almos",
@@ -82,6 +85,7 @@ export const loveInterestSources = {
     songs: ["Almos's playlist"],
     stats: ["high AGI, CON, low INT"],
     relationships: ["a liege they serve", "a God they love"],
+    sexuality: ["pussy lover"]
   },
   daemeon: {
     label: "Daemeon",
@@ -103,6 +107,7 @@ export const loveInterestSources = {
     songs: ["Daemeon's playlist"],
     stats: ["high MAG, STR, low CHA, INT"],
     relationships: ["an ex family member that wants revenge"],
+    sexuality: ["never thought about it"]
   },
   amara: {
     label: "Amara",
@@ -124,6 +129,7 @@ export const loveInterestSources = {
     songs: ["Amara's playlist"],
     stats: ["high AGI"],
     relationships: ["none"],
+    sexuality: ["women lover"],
   },
   astra: {
     label: "Astra",
@@ -145,6 +151,7 @@ export const loveInterestSources = {
     songs: ["Astra's playlist"],
     stats: ["high INT, STR"],
     relationships: ["unrequited crush (cowardice prevents them from asking)"],
+    sexuality: ["believes there is one woman for them"]
   },
   aibing: {
     label: "Aibing",
@@ -166,6 +173,7 @@ export const loveInterestSources = {
     songs: ["Aibing's playlist"],
     stats: ["high INT, MAG, low STR, CON"],
     relationships: ["hated abusive sibling", "hated abusive family", "arranged fiance"],
+    sexuality: ["women lover but will make an exception"]
   },
   khufu: {
     label: "Khufu",
@@ -187,6 +195,7 @@ export const loveInterestSources = {
     songs: ["Khufu's playlist"],
     stats: ["high STR CON CHA, low AGI"],
     relationships: ["a mentor they're in love with", "lovers they don't care much for", "a brother/son they adore"],
+    sexuality: ["pansexual", "harem"]
   },
   jay: {
     label: "Jay",
@@ -207,6 +216,7 @@ export const loveInterestSources = {
     bad: ["no one wants to be around them", "horrifying to witness"],
     stats: ["all rounder"],
     relationships: ["clan leader (distant)"],
+    sexuality: ["anyone who loves them"]
   },
   aires: {
     label: "Aires Wintermore",
@@ -228,6 +238,7 @@ export const loveInterestSources = {
     songs: ["Aire's playlist"],
     stats: ["High CON, STR, INT"],
     relationships: ["childhood unrequited love", "friend they must destroy but are secretly in love with", "hated enemy"],
+    sexuality: ["man lover (strict)"]
   },
   ami: {
     label: "Ami",
@@ -249,6 +260,7 @@ export const loveInterestSources = {
     songs: ["Amir's playlist"],
     stats: ["High CHA STR AGI, low INT"],
     relationships: ["savior", "abusive caretakers"],
+    sexuality: ["man lover"],
   },
   ish: {
     label: "Ish",
@@ -270,6 +282,7 @@ export const loveInterestSources = {
     songs: ["Ish's playlist"],
     stats: ["high CHA INT, low else"],
     relationships: ["a knight who is in love with them", "a childhood friend who is in love with them", "an enemy who is in love with them", "a villain who is in love with them", "a PC's parent who is in love with them"],
+    sexuality: ["man lover", "everyone is a lover", "in an open relationship with everyone"]
   },
   aoxin: {
     label: "Yi Aoxin",
@@ -291,6 +304,7 @@ export const loveInterestSources = {
     songs: ["Yi Aoxin's playlist"],
     stats: ["high CHA STR, low AGI"],
     relationships: ["longtime friend who they adore"],
+    sexuality: ["man lover (entirely uncaring of women)"]
   },
   lanfei: {
     label: "Lanfei",
@@ -312,6 +326,7 @@ export const loveInterestSources = {
     songs: ["Lanfei's playlist"],
     stats: ["high INT, low STR"],
     relationships: ["a longtime friend who they once loved"],
+    sexuality: ["man lover"]
   },
   zora: {
     label: "Zora",
@@ -332,7 +347,52 @@ export const loveInterestSources = {
     bad: ["born a slave", "escaped slave"],
     stats: ["high INT AGI, low CON STR"],
     relationships: ["a sibling they hate"],
+    sexuality: ["no interest in other people"]
   },
+  nefertari: {
+    label: "Nefertari",
+    color: "#FFCD52",
+    genders: ["female"],
+    name: ["ancient"],
+    personality: ["motherly", "authoritative", "playful", "traumatized"],
+    appearance: ["beautiful", "exotic"],
+    traits: ["third eye"],
+    bodyTypes: { female: ["thin"] },
+    species: ["vampire"],
+    heights: { female: ["4'10"] },
+    motif: ["the mother of vampires", "God’s Mercy"],
+    circumstance: ["hunted for their body"],
+    want: ["change the world", "to eradicate evil"],
+    profession: ["vampire hunter", "PI"],
+    ability: ["sennet", "law", "investigation"],
+    bad: ["using their power activates something that makes others want to hunt them"],
+    songs: ["Nefertari’s playlist"],
+    stats: ["high INT CON, low STR"],
+    relationships: ["a longtime friend who they once loved", "an adopted child", "an adopted child who died", "an adopted child who had a twisted relationship with them"],
+    sexuality: ["gender is meaningless to them", "woman lover"]
+  },
+  dante: {
+    label: "Dante",
+    color: "#000000",
+    genders: ["male"],
+    name: ["Gothic", "name from European literature"],
+    personality: ["psychopath", "sadistic", "himbo", "bloodthirsty"],
+    appearance: ["dark"],
+    traits: ["all black"],
+    bodyTypes: { male: ["muscular balanced"] },
+    species: ["human"],
+    heights: { male: ["5'10"] },
+    motif: ["Pure Evil", "Death's Chosen"],
+    circumstance: ["heir to a dark legacy"],
+    want: ["to have someone they should not", "power"],
+    profession: ["prince", "warrior", "student"],
+    ability: ["scythe", "darkness powers", "lackey"],
+    bad: ["they always ruin everything for themself"],
+    songs: ["Dante's playlist"],
+    stats: ["high STR MAG, low INT"],
+    relationships: ["a parent who is disappointed in them", "a runaway sibling", "a childhood friend they love", "an archenemy they cannot shake their feelings for"],
+    sexuality: ["man lover", "violence"]
+  }
 };
 
 const fields = [
@@ -344,6 +404,7 @@ const fields = [
   ["Profession", "profession"], ["Special ability", "ability"],
   ["Something bad", "bad"], ["Songs", "songs"],
   ["Stats", "stats"], ["Relationships", "relationships"],
+  ["Sexuality", "sexuality"]
 ];
 
 const inclusiveHeights = Array.from({ length: 10 }, (_, index) => {
