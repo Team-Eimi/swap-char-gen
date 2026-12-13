@@ -1,5 +1,7 @@
 "use strict";
 
+import { generateLoveInterest, loveInterestSources } from "./love-interest.mjs";
+
 const generators = {
   arina: {
     name: [
@@ -417,19 +419,34 @@ function generateCharacter(id) {
 
 const selector = document.querySelector("#generator");
 const results = document.querySelector("#results");
+const legend = document.querySelector("#source-legend");
 
-function render() {
-  document.body.dataset.theme = selector.value;
-  const rows = generateCharacter(selector.value).map(([label, value]) => {
+function render(loveInterest = false) {
+  document.body.dataset.theme = loveInterest ? "love-interest" : selector.value;
+  document.querySelector("#result-title").textContent = loveInterest ? "Love Interest" : selector.selectedOptions[0].textContent;
+  legend.hidden = !loveInterest;
+  const generated = loveInterest ? generateLoveInterest() : generateCharacter(selector.value);
+  const usedSources = new Set();
+  const rows = generated.map(([label, value]) => {
     const row = document.createElement("div");
     const term = document.createElement("dt");
     const description = document.createElement("dd");
     term.textContent = label;
     if (Array.isArray(value)) {
       const list = document.createElement("ul");
-      for (const ability of value) {
+      for (const entry of value) {
         const item = document.createElement("li");
-        item.textContent = ability;
+        if (typeof entry === "string") {
+          item.textContent = entry;
+        } else {
+          const source = loveInterestSources[entry.source];
+          const text = document.createElement("span");
+          text.textContent = entry.text;
+          text.style.color = source.color;
+          text.setAttribute("aria-label", `${entry.text} (${source.label})`);
+          usedSources.add(entry.source);
+          item.append(text);
+        }
         list.append(item);
       }
       description.append(list);
@@ -440,7 +457,19 @@ function render() {
     return row;
   });
   results.replaceChildren(...rows);
+  const key = Object.entries(loveInterestSources)
+    .filter(([id]) => usedSources.has(id))
+    .map(([, source]) => {
+      const item = document.createElement("span");
+      const swatch = document.createElement("span");
+      swatch.className = "source-swatch";
+      swatch.style.backgroundColor = source.color;
+      item.append(swatch, source.label);
+      return item;
+    });
+  legend.replaceChildren(...key);
 }
 
-document.querySelector("#generate").addEventListener("click", render);
-selector.addEventListener("change", render);
+document.querySelector("#generate").addEventListener("click", () => render());
+document.querySelector("#generate-love-interest").addEventListener("click", () => render(true));
+selector.addEventListener("change", () => render());

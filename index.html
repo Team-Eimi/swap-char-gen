@@ -21,7 +21,16 @@
         <button id="generate" type="button">Generate</button>
       </div>
     </header>
-    <dl id="results" aria-live="polite"></dl>
+    <div class="controls love-interest-controls">
+      <button id="generate-love-interest" type="button">Generate Love Interest</button>
+    </div>
+    <section aria-live="polite">
+      <h2 id="result-title"></h2>
+      <div class="result-layout">
+        <dl id="results"></dl>
+        <aside id="source-legend" class="source-legend" hidden aria-label="Contributor colors"></aside>
+      </div>
+    </section>
   </main>
 </body>
 </html>
