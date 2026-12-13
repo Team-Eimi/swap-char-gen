@@ -1,7 +1,8 @@
 export const loveInterestSources = {
   gabriela: {
     label: "Gabriela",
-    color: "#9E1B03",
+    color: "#8FAE86",
+    genders: ["female", "male", "male", "male"],
     name: ["meaningful"],
     personality: ["freak", "himbo", "bimbo", "strange", "thoughtful", "protective", "obsessive", "forgiving", "tolerant", "free spirit"],
     appearance: ["beefcake", "cool", "cute", "monstrous", "delicate", "sharp"],
@@ -22,6 +23,7 @@ export const loveInterestSources = {
   arina: {
     label: "Arina",
     color: "#c46cbe",
+    genders: ["male", "male", "male", "male"],
     name: ["Victorian", "gothic", "elegant"],
     personality: ["pure good", "devoted", "obsessive", "aloof", "tsundere", "tortured", "intelligent", "leaderly", "romantic", "spontaneous", "antihero", "reserved", "polyamorous"],
     appearance: ["cool", "cunty", "unattractive", "ugly", "stunning"],
@@ -42,6 +44,7 @@ export const loveInterestSources = {
   sam: {
     label: "Sam",
     color: "#637ee0",
+    genders: ["female", "female", "male", "male"],
     name: ["latin", "star themed", "something to do with a color"],
     personality: ["pure good", "sweet", "cute", "mature", "elegant", "gentle", "yandere", "tsundere", "naive", "innocent", "commanding", "intelligent", "driven", "noble", "caring", "artistic", "lonely", "kind", "teasing"],
     appearance: ["elegant", "cute", "beautiful", "light", "dark", "literally a monster"],
@@ -62,6 +65,7 @@ export const loveInterestSources = {
   almos: {
     label: "Almos",
     color: "#0007D4",
+    genders: ["male"],
     name: ["what kind of a name is that", "latin"],
     personality: ["loyal", "aloof", "reserved", "sassy", "pious"],
     appearance: ["long and sleek", "handsome"],
@@ -82,6 +86,7 @@ export const loveInterestSources = {
   daemeon: {
     label: "Daemeon",
     color: "#8C0000",
+    genders: ["male"],
     name: ["demonic"],
     personality: ["aloof", "protective", "paranoid", "kind", "one of the girls"],
     appearance: ["handsome"],
@@ -102,6 +107,7 @@ export const loveInterestSources = {
   amara: {
     label: "Amara",
     color: "#350078",
+    genders: ["agender"],
     name: ["A name"],
     personality: ["sleepy", "slow-speaking", "deadened emotions", "death-fixated", "knightly"],
     appearance: ["gorgeous", "butch"],
@@ -121,7 +127,8 @@ export const loveInterestSources = {
   },
   astra: {
     label: "Astra",
-    color: "#1629F2",
+    color: "#101140",
+    genders: ["male"],
     name: ["Celestial"],
     personality: ["pathetic", "quiet", "homebody", "pacifistic", "hot-headed", "misfit", "cowardly"],
     appearance: ["emo", "handsome"],
@@ -142,6 +149,7 @@ export const loveInterestSources = {
   aibing: {
     label: "Aibing",
     color: "#FF91F5",
+    genders: ["female"],
     name: ["Cute", "lovely"],
     personality: ["domineering", "commanding", "dictator", "self-confident", "godlike"],
     appearance: ["beautiful"],
@@ -162,6 +170,7 @@ export const loveInterestSources = {
   khufu: {
     label: "Khufu",
     color: "#FFD259",
+    genders: ["male"],
     name: ["Long and regal"],
     personality: ["kind", "patient", "chivalrous", "polyamorous", "fatherly", "mature", "fixated"],
     appearance: ["greek god", "statuesque"],
@@ -182,6 +191,7 @@ export const loveInterestSources = {
   jay: {
     label: "Jay",
     color: "#222E25",
+    genders: ["male"],
     name: ["nonbinary"],
     personality: ["nice", "desperate", "househusband", "giving"],
     appearance: ["monstrous"],
@@ -201,6 +211,7 @@ export const loveInterestSources = {
   aires: {
     label: "Aires Wintermore",
     color: "#96D1FF",
+    genders: ["male"],
     name: ["Greek masculine", "fairytale"],
     personality: ["upright", "dedicated", "just", "fake", "intelligent"],
     appearance: ["handsome"],
@@ -221,6 +232,7 @@ export const loveInterestSources = {
   ami: {
     label: "Ami",
     color: "#F725D7",
+    genders: ["female"],
     name: ["short and cute"],
     personality: ["naive", "cheery", "protective", "anxious", "traumatized", "sweet", "outgoing", "energetic"],
     appearance: ["beautiful", "cute"],
@@ -258,9 +270,14 @@ const inclusiveHeights = Array.from({ length: 10 }, (_, index) => {
 
 export function generateLoveInterest(random = Math.random, sources = loveInterestSources) {
   const pick = (options) => options[Math.floor(random() * options.length)];
-  // The supplied weights total 90; preserve their ratio rather than inventing 10%.
-  const genderRoll = random() * 90;
-  const gender = genderRoll < 30 ? "female" : genderRoll < 85 ? "male" : "intersex/NB";
+  const genders = Object.entries(sources).flatMap(([source, data]) =>
+    (data.genders ?? []).map((text) => ({ text, source })),
+  );
+  if (!genders.length) {
+    throw new Error("At least one love-interest gender option is required.");
+  }
+  const genderResult = pick(genders);
+  const gender = genderResult.text;
   const rows = fields.map(([label, key, count = 1]) => {
     const pools = Object.entries(sources).map(([source, data]) => {
       let options;
@@ -289,6 +306,6 @@ export function generateLoveInterest(random = Math.random, sources = loveInteres
     }
     return [label, selected];
   });
-  rows.splice(6, 0, ["Gender", gender]);
+  rows.splice(6, 0, ["Gender", [genderResult]]);
   return rows;
 }

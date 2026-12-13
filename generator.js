@@ -421,9 +421,10 @@ const selector = document.querySelector("#generator");
 const results = document.querySelector("#results");
 const legend = document.querySelector("#source-legend");
 
-function render(loveInterest = false) {
-  document.body.dataset.theme = loveInterest ? "love-interest" : selector.value;
-  document.querySelector("#result-title").textContent = loveInterest ? "Love Interest" : selector.selectedOptions[0].textContent;
+function render() {
+  const loveInterest = selector.value === "love-interest";
+  document.body.dataset.theme = selector.value;
+  document.querySelector("#result-title").textContent = selector.selectedOptions[0].textContent;
   legend.hidden = !loveInterest;
   const generated = loveInterest ? generateLoveInterest() : generateCharacter(selector.value);
   const usedSources = new Set();
@@ -471,5 +472,4 @@ function render(loveInterest = false) {
 }
 
 document.querySelector("#generate").addEventListener("click", () => render());
-document.querySelector("#generate-love-interest").addEventListener("click", () => render(true));
 selector.addEventListener("change", () => render());

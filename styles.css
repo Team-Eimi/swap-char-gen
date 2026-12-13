@@ -149,8 +149,6 @@ body[data-theme="love-interest"] {
 
 #result-title:empty { display: none; }
 
-.love-interest-controls { margin-top: 1.5rem; }
-
 body[data-theme="love-interest"] .result-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 180px;

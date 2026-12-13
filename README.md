@@ -11,13 +11,15 @@ GitHub Pages is deployed automatically when changes are pushed to `main`.
 
 ## Love-interest generator
 
-Click **Generate Love Interest** to mix Gabriela (red), Arina/Kat (pink),
+Select **Love Interest** at the bottom of the dropdown, then click
+**Generate** to reroll. It mixes Gabriela (sage green), Arina/Kat (pink),
 Sam (blue), and named characters: Almos, Daemeon, Amara, Astra, Aibing,
 Khufu, Jay, Aires Wintermore, and Ami. Each character has their supplied color.
 Results use contributor colors without visible names beside each trait.
 The color key lists only contributors used in the current roll and updates
 on every generation. It sits beside the results on desktop and above them on
-small screens. The love-interest button is below the header divider.
+small screens. Gabriela's original character-generator theme stays red;
+only her love-interest color is light sage green (`#8FAE86`). Astra uses `#101140`.
 Contributor names remain available to screen readers.
 Personality and motif each roll two distinct values.
 The original generators still work through **Generate**.
@@ -29,8 +31,15 @@ by how many options they supplied. Character options replace the base result
 when picked; they do not add an extra trait or force a whole-character preset.
 Fields omitted from a new character entry do not participate in that roll.
 
-Gender uses the normalized ratio 30 female : 55 male : 5 intersex/NB and is
-not color coded. Height and body type use only pools compatible with the
+Gender rolls from one combined list: Arina has four male entries; Sam has
+two female and two male; Gabriela has one female and three male. Each named
+character adds one entry for their specified gender. Repetitions preserve
+weighting: the current pool is 15 male and 6 female (about 71% / 29%).
+Edit each source's `genders` array to change this pool. Gender uses the color
+of the contributor whose entry was picked, and that contributor appears in
+the key even if they supplied no other trait. The old intersex/NB percentage
+no longer applies.
+Height and body type use only pools compatible with the
 rolled gender. Almos, Daemeon, Astra, Khufu, Jay, and Aires contribute body
 types and heights only for male results; Amara, Aibing, and Ami only for female
 results. Other traits still mix independently across all contributors.

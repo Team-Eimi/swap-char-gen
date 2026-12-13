@@ -13,12 +13,25 @@ function roll(genderRoll, subsequentRoll = 0) {
   });
 }
 
-test("gender respects the normalized 30:55:5 boundaries", () => {
-  for (const [value, expected] of [
-    [0, "female"], [29.999 / 90, "female"], [30 / 90, "male"],
-    [84.999 / 90, "male"], [85 / 90, "intersex/NB"], [0.999, "intersex/NB"],
-  ]) {
-    assert.equal(new Map(roll(value)).get("Gender"), expected);
+test("gender preserves source and weighting across the combined list", () => {
+  const expected = [
+    "female", "male", "male", "male",
+    "male", "male", "male", "male",
+    "female", "female", "male", "male",
+    "male", "male", "female", "male", "female", "male", "male", "male", "female",
+  ];
+  const expectedSources = [
+    "gabriela", "gabriela", "gabriela", "gabriela",
+    "arina", "arina", "arina", "arina",
+    "sam", "sam", "sam", "sam",
+    "almos", "daemeon", "amara", "astra", "aibing", "khufu", "jay", "aires", "ami",
+  ];
+  for (const [index, gender] of expected.entries()) {
+    for (const fraction of [0.001, 0.999]) {
+      assert.deepEqual(new Map(roll((index + fraction) / expected.length)).get("Gender"), [
+        { text: gender, source: expectedSources[index] },
+      ]);
+    }
   }
 });
 
@@ -37,24 +50,14 @@ test("each contributor has an equal source interval in unrestricted fields", () 
 });
 
 test("body and height pools match gender", () => {
-  for (const genderRoll of [0, 0.5, 0.99]) {
+  for (const genderRoll of [0, 0.5]) {
     for (let index = 0; index < 100; index++) {
       const rows = new Map(roll(genderRoll, index / 100));
-      const gender = rows.get("Gender");
+      const gender = rows.get("Gender")[0].text;
       for (const [label, field] of [["Body type", "bodyTypes"], ["Height", "heights"]]) {
         const [{ source, text }] = rows.get(label);
         const data = loveInterestSources[source];
-        if (gender === "intersex/NB") {
-          assert.notEqual(source, "almos");
-          if (field === "bodyTypes") {
-            assert.ok(data.bodyTypes.all.includes(text));
-          } else {
-            const [feet, inches] = text.split("'").map(Number);
-            assert.ok(feet * 12 + inches >= 64 && feet * 12 + inches <= 73);
-          }
-        } else {
-          assert.ok(data[field][gender].includes(text), `${label}: ${source} ${gender} ${text}`);
-        }
+        assert.ok(data[field][gender].includes(text), `${label}: ${source} ${gender} ${text}`);
       }
     }
   }
@@ -72,11 +75,11 @@ test("named characters only contribute their specified gender's body and height"
     aires: ["male", "super built", "5'11"],
     ami: ["female", "thick thighs", "5'1"],
   };
-  for (const genderRoll of [0, 0.5, 0.99]) {
+  for (const genderRoll of [0, 0.5]) {
     const seen = new Set();
     for (let index = 0; index < 120; index++) {
       const rows = new Map(roll(genderRoll, index / 120));
-      const gender = rows.get("Gender");
+      const gender = rows.get("Gender")[0].text;
       for (const [label, valueIndex] of [["Body type", 1], ["Height", 2]]) {
         const [{ source, text }] = rows.get(label);
         if (characters[source]) {
@@ -88,7 +91,7 @@ test("named characters only contribute their specified gender's body and height"
     }
     assert.deepEqual(
       [...seen].sort(),
-      Object.keys(characters).filter((source) => characters[source][0] === new Map(roll(genderRoll)).get("Gender")).sort(),
+      Object.keys(characters).filter((source) => characters[source][0] === new Map(roll(genderRoll)).get("Gender")[0].text).sort(),
     );
   }
 });
@@ -112,7 +115,6 @@ test("mixed personality and motif rolls retain provenance and distinct values", 
     const rows = generateLoveInterest(random);
     assert.equal(rows.length, 17);
     for (const [label, value] of rows) {
-      if (label === "Gender") continue;
       assert.ok(value.every(({ text, source }) => text && loveInterestSources[source]));
       if (label === "Personality" || label === "Motif") {
         assert.equal(value.length, 2);
@@ -140,7 +142,11 @@ test("partial character entries replace only fields they supply", () => {
 
 test("incomplete pools fail explicitly instead of producing undefined results", () => {
   assert.throws(
-    () => generateLoveInterest(() => 0, { incomplete: { name: ["one"] } }),
+    () => generateLoveInterest(() => 0, { incomplete: { genders: ["female"], name: ["one"] } }),
     /Not enough distinct love-interest options for Personality/,
+  );
+  assert.throws(
+    () => generateLoveInterest(() => 0, { incomplete: { name: ["one"] } }),
+    /At least one love-interest gender option is required/,
   );
 });
